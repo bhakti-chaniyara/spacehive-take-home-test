@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="StorefrontSystem.API/StorefrontSystem.API.csproj" />
+  <Project Path="StorefrontSystem.Business/StorefrontSystem.Business.csproj" Id="2a07eac8-3050-48b0-b985-e30bc69da833" />
+  <Project Path="StorefrontSystem.Core/StorefrontSystem.Core.csproj" Id="782df143-7789-4771-bbd3-d5d72ab79b49" />
+  <Project Path="StorefrontSystem.Data/StorefrontSystem.Data.csproj" Id="f24a3c98-d388-48cc-b939-dd55bb9e17d7" />
+  <Project Path="StorefrontSystem.Entity/StorefrontSystem.Entity.csproj" Id="ac8a9e93-397e-44c2-b401-ed3ff0b30786" />
+</Solution>
