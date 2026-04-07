@@ -1,15 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using StorefrontSystem.Entity;
+﻿using StorefrontSystem.Entity.OrderAggregate;
 
 namespace StorefrontSystem.Business.Interfaces
 {
     public interface IOrderService
     {
-        Order Create(Order order, bool simulatePaymentSuccess = true);
-
-        Order? GetById(Guid id);
-
-        IEnumerable<Order> GetAll();
+        Task<Order> CreateOrderAsync(string buyerEmail, int delieveryMethod, string basketId, Address shippingAddress);
+        Task<IReadOnlyList<Order>> GetOrdersForUserAsync(string buyerEmail);
+        Task<Order> GetOrderByIdAsync(int id, string buyerEmail);
+        Task<IReadOnlyList<DeliveryMethod>> GetDeliveryMethodsAsync();
     }
 }

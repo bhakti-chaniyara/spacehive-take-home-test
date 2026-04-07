@@ -1,48 +1,62 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using StorefrontSystem.API.Exceptions;
+using StorefrontSystem.API.Extensions;
+using StorefrontSystem.Business.Dtos;
 using StorefrontSystem.Business.Interfaces;
-using StorefrontSystem.Entity;
+using StorefrontSystem.Entity.OrderAggregate;
 
 namespace StorefrontSystem.API.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class OrdersController : ControllerBase
+    [Authorize]
+    public class OrdersController : BaseApiController
     {
         private readonly IOrderService _orderService;
-
-        public OrdersController(IOrderService orderService)
+        private readonly IMapper _mapper;
+        public OrdersController(IOrderService orderService, IMapper mapper)
         {
+            _mapper = mapper;
             _orderService = orderService;
         }
 
-        [HttpGet]
-        public IActionResult GetAll()
+        [HttpPost]
+        public async Task<ActionResult<Order>> CreateOrder(OrderDto orderDto)
         {
-            var orders = _orderService.GetAll();
-            return Ok(orders);
-        }
+            var email = HttpContext.User.RetrieveEmailFromPrincipal();
+            var address = _mapper.Map<AddressDto, Address>(orderDto.ShipToAddress);
+            var order = await _orderService.CreateOrderAsync(email, orderDto.DeliveryMethodId, orderDto.BasketId, address);
 
-        [HttpGet("{id}")]
-        public IActionResult Get(Guid id)
-        {
-            var order = _orderService.GetById(id);
-            if (order == null) return NotFound();
+            if (order == null) return BadRequest(new ApiResponse(400, "Problem creating order"));
             return Ok(order);
         }
 
-        [HttpPost]
-        public IActionResult Create([FromBody] Order order, [FromQuery] bool paymentSuccess = true)
+        [HttpGet]
+        public async Task<ActionResult<IReadOnlyList<OrderToReturnDto>>> GetOrdersForUser()
         {
-            if (order == null) return BadRequest();
+            var email = User.RetrieveEmailFromPrincipal();
 
-            var created = _orderService.Create(order, paymentSuccess);
+            var orders = await _orderService.GetOrdersForUserAsync(email);
 
-            if (created.Status == Core.OrderStatus.Failed)
-            {
-                return StatusCode(502, created);
-            }
+            return Ok(_mapper.Map<IReadOnlyList<OrderToReturnDto>>(orders));
+        }
 
-            return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
+        [HttpGet("{id}")]
+        public async Task<ActionResult<OrderToReturnDto>> GetOrderByIdForUser(int id)
+        {
+            var email = User.RetrieveEmailFromPrincipal();
+
+            var order = await _orderService.GetOrderByIdAsync(id, email);
+
+            if (order == null) return NotFound(new ApiResponse(404));
+
+            return _mapper.Map<OrderToReturnDto>(order);
+        }
+
+        [HttpGet("deliveryMethods")]
+        public async Task<ActionResult<IReadOnlyList<DeliveryMethod>>> GetDeliveryMethods()
+        {
+            return Ok(await _orderService.GetDeliveryMethodsAsync());
         }
     }
 }

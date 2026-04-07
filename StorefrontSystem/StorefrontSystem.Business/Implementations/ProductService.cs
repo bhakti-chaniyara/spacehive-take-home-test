@@ -1,54 +1,104 @@
-﻿using StorefrontSystem.Business.Interfaces;
-using StorefrontSystem.Data;
+﻿using AutoMapper;
+using StorefrontSystem.Business.Dtos;
+using StorefrontSystem.Business.Helpers;
+using StorefrontSystem.Business.Interfaces;
+using StorefrontSystem.Data.Interfaces;
+using StorefrontSystem.Data.Specifications;
 using StorefrontSystem.Entity;
 
 namespace StorefrontSystem.Business.Implementations
 {
     public class ProductService : IProductService
     {
-        public IEnumerable<Product> GetAll()
+        private readonly IGenericRepository<Product> _productsRepo;
+        private readonly IGenericRepository<ProductBrand> _productBrandsRepo;
+        private readonly IGenericRepository<ProductType> _productTypesRepo;
+        private readonly IMapper _mapper;
+        private readonly IUnitOfWork _unitOfWork;
+
+        public ProductService(IGenericRepository<Product> productsRepo,
+            IGenericRepository<ProductBrand> productBrandsRepo,
+            IGenericRepository<ProductType> productTypesRepo,
+            IMapper mapper,
+            IUnitOfWork unitOfWork)
         {
-            return DataStore.Products
-                .Where(p => p.IsActive)
-                .Select(p => p).ToList();
+            _productsRepo = productsRepo;
+            _productBrandsRepo = productBrandsRepo;
+            _productTypesRepo = productTypesRepo;
+            _mapper = mapper;
+            _unitOfWork = unitOfWork;
         }
 
-        public Product? GetById(int id)
+        public async Task<Pagination<ProductToReturnDto>> GetProductsAsync(ProductSpecParams productParams)
         {
-            return DataStore.Products.FirstOrDefault(p => p.Id == id && p.IsActive);
+            var spec = new ProductsWithTypesAndBrandsSpecification(productParams);
+            var countSpec = new ProductsWithFiltersForCountSpecification(productParams);
+            var totalItems = await _productsRepo.CountAsync(countSpec);
+            var products = await _productsRepo.ListAsync(spec);
+            var data = _mapper.Map<IReadOnlyList<ProductToReturnDto>>(products);
+            return new Pagination<ProductToReturnDto>(productParams.PageIndex,
+                productParams.PageSize, totalItems, data);
         }
 
-        public Product Add(Product product)
+        public async Task<ProductToReturnDto> GetProductByIdAsync(int id)
         {
-            var nextId = DataStore.Products.Any() ? DataStore.Products.Max(p => p.Id) + 1 : 1;
-            product.Id = nextId;
+            var spec = new ProductsWithTypesAndBrandsSpecification(id);
+            var product = await _productsRepo.GetEntityWithSpec(spec);
+            return _mapper.Map<Product, ProductToReturnDto>(product);
+        }
+
+        public async Task<Product> Add(Product product)
+        {
             product.CreatedAt = DateTime.UtcNow;
-            DataStore.Products.Add(product);
+            product.IsActive = true;
+            var created = _productsRepo.Add(product);
 
-            return product;
+            await this._unitOfWork.Complete();
+
+            return created;
         }
 
-        public bool Update(Product product)
+        public async Task<bool> Update(Product product)
         {
-            var existing = DataStore.Products.FirstOrDefault(p => p.Id == product.Id);
-            if (existing == null) return false;
+            var existing = await _productsRepo.GetByIdAsync(product.Id);
+            if (product == null) return false;
 
             existing.Name = product.Name;
             existing.Description = product.Description;
             existing.Price = product.Price;
+            existing.PictureUrl = product.PictureUrl;
+            existing.ProductTypeId = product.ProductTypeId;
+            existing.ProductBrandId = product.ProductBrandId;
             existing.ModifiedAt = DateTime.UtcNow;
+
+            _productsRepo.Update(existing);
+            await this._unitOfWork.Complete();
 
             return true;
         }
 
-        public bool Delete(int id)
+        public async Task<bool> Delete(int id)
         {
-            var existing = DataStore.Products.FirstOrDefault(p => p.Id == id);
-            if (existing == null) return false;
+            var product = await _productsRepo.GetByIdAsync(id);
+            if (product == null) return false;
 
-            existing.IsActive = false;
+            product.IsActive = false;
+            product.ModifiedAt = DateTime.UtcNow;
+
+            _productsRepo.Update(product);
+            await this._unitOfWork.Complete();
 
             return true;
+        }
+
+        public async Task<IReadOnlyList<ProductBrand>> GetProductBrands()
+        {
+            return await _productBrandsRepo.ListAllAsync();
+        }
+
+        public async Task<IReadOnlyList<ProductType>> GetProductTypes()
+        {
+            return await _productTypesRepo.ListAllAsync();
         }
     }
 }

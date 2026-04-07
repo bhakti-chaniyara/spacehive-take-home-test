@@ -1,12 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using StorefrontSystem.API.Exceptions;
+using StorefrontSystem.Business.Dtos;
 using StorefrontSystem.Business.Interfaces;
+using StorefrontSystem.Data.Specifications;
 using StorefrontSystem.Entity;
+using StorefrontSystem.Business.Helpers;
+using Microsoft.AspNetCore.Authorization;
 
 namespace StorefrontSystem.API.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class ProductsController : ControllerBase
+    public class ProductsController : BaseApiController
     {
         private readonly IProductService _productService;
 
@@ -15,49 +18,76 @@ namespace StorefrontSystem.API.Controllers
             _productService = productService;
         }
 
+        [AllowAnonymous]
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<ActionResult<Pagination<ProductToReturnDto>>> GetProducts(
+            [FromQuery] ProductSpecParams productParams)
         {
-            var products = _productService.GetAll();
-            return Ok(products);
+            var result = await _productService.GetProductsAsync(productParams);
+            return Ok(result);
         }
 
+        [AllowAnonymous]
         [HttpGet("{id}")]
-        public IActionResult Get(int id)
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<ProductToReturnDto>> GetProductById(int id)
         {
-            var product = _productService.GetById(id);
+            var product = await _productService.GetProductByIdAsync(id);
 
-            if (product == null) return NotFound();
+            if (product == null) return NotFound(new ApiResponse(404));
             return Ok(product);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
-        public IActionResult Add([FromBody] Product product)
+        [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> AddAsync([FromBody] Product product)
         {
             if (product == null) return BadRequest();
 
-            var created = _productService.Add(product);
-            return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
+            var created = await _productService.Add(product);
+            if(created == null) return StatusCode(500, new ApiResponse(500));
+
+            return CreatedAtAction(nameof(GetProductById), new { id = created.Id }, created);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
-        public IActionResult Update([FromBody] Product product)
+        [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> Update([FromBody] Product product)
         {
             if (product == null) return BadRequest();
 
-            var updated = _productService.Update(product);
-            if (!updated) return StatusCode(500, "Failed to update the product.");
+            var updated = await _productService.Update(product);
+            if (!updated) return StatusCode(500, new ApiResponse(500));
 
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> Delete(int id)
         {
-            var deleted = _productService.Delete(id);
-            if (!deleted) return NotFound();
+            var deleted = await _productService.Delete(id);
+            if (!deleted) return StatusCode(500, new ApiResponse(500));
 
             return NoContent();
+        }
+
+        [AllowAnonymous]
+        [HttpGet("brands")]
+        public async Task<ActionResult<IReadOnlyList<ProductBrand>>> GetProductBrands()
+        {
+            return Ok(await _productService.GetProductBrands());
+        }
+
+        [AllowAnonymous]
+        [HttpGet("types")]
+        public async Task<ActionResult<IReadOnlyList<ProductBrand>>> GetProductTypes()
+        {
+            return Ok(await _productService.GetProductTypes());
         }
     }
 }

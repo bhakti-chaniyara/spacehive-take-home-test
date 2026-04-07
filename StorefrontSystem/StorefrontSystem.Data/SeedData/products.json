@@ -1,0 +1,164 @@
+[
+  {
+    "Name": "Addidas Speedster Board 2000",
+    "Description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
+    "Price": 200,
+    "PictureUrl": "assets/images/products/board.jpg",
+    "ProductTypeId": 1,
+    "ProductBrandId": 1,
+    "IsActive": true
+  },
+  {
+    "Name": "Green Addidas Board 3000",
+    "Description": "Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.",
+    "Price": 150,
+    "PictureUrl": "assets/images/products/board.jpg",
+    "ProductTypeId": 1,
+    "ProductBrandId": 1,
+    "IsActive": true
+  },
+  {
+    "Name": "Bata Board Speed Rush 3",
+    "Description": "Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.",
+    "Price": 180,
+    "PictureUrl": "assets/images/products/board.jpg",
+    "ProductTypeId": 1,
+    "ProductBrandId": 2,
+    "IsActive": true
+  },
+  {
+    "Name": "Net Bata Super Board",
+    "Description": "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.",
+    "Price": 300,
+    "PictureUrl": "assets/images/products/board.jpg",
+    "ProductTypeId": 1,
+    "ProductBrandId": 2,
+    "IsActive": true
+  },
+  {
+    "Name": "Nike Board Super Whizzy Fast",
+    "Description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
+    "Price": 250,
+    "PictureUrl": "assets/images/products/board.jpg",
+    "ProductTypeId": 1,
+    "ProductBrandId": 4,
+    "IsActive": true
+  },
+  {
+    "Name": "Skechers Entry Board",
+    "Description": "Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.",
+    "Price": 120,
+    "PictureUrl": "assets/images/products/board.jpg",
+    "ProductTypeId": 1,
+    "ProductBrandId": 5,
+    "IsActive": true
+  },
+  {
+    "Name": "Bata Blue Hat",
+    "Description": "Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
+    "Price": 10,
+    "PictureUrl": "assets/images/products/blue_hat.jpg",
+    "ProductTypeId": 2,
+    "ProductBrandId": 2,
+    "IsActive": true
+  },
+  {
+    "Name": "Green Nike Woolen Hat",
+    "Description": "Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.",
+    "Price": 8,
+    "PictureUrl": "assets/images/products/green_hat.jpg",
+    "ProductTypeId": 2,
+    "ProductBrandId": 4,
+    "IsActive": true
+  },
+  {
+    "Name": "Purple Nike Woolen Hat",
+    "Description": "Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
+    "Price": 15,
+    "PictureUrl": "assets/images/products/purple_hat.jpg",
+    "ProductTypeId": 2,
+    "ProductBrandId": 4,
+    "IsActive": true
+  },
+  {
+    "Name": "Blue Puma Gloves",
+    "Description": "Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.",
+    "Price": 18,
+    "PictureUrl": "assets/images/products/blue_gloves.jpg",
+    "ProductTypeId": 4,
+    "ProductBrandId": 3,
+    "IsActive": true
+  },
+  {
+    "Name": "Green Puma Gloves",
+    "Description": "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.",
+    "Price": 15,
+    "PictureUrl": "assets/images/products/green_gloves.jpg",
+    "ProductTypeId": 4,
+    "ProductBrandId": 3,
+    "IsActive": true
+  },
+  {
+    "Name": "Purple Nike Gloves",
+    "Description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa.",
+    "Price": 16,
+    "PictureUrl": "assets/images/products/purple_gloves.jpg",
+    "ProductTypeId": 4,
+    "ProductBrandId": 4,
+    "IsActive": true
+  },
+  {
+    "Name": "Green Nike Gloves",
+    "Description": "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.",
+    "Price": 14,
+    "PictureUrl": "assets/images/products/green_gloves.jpg",
+    "ProductTypeId": 4,
+    "ProductBrandId": 4,
+    "IsActive": true
+  },
+  {
+    "Name": "Reebok Red Boots",
+    "Description": "Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.",
+    "Price": 250,
+    "PictureUrl": "assets/images/products/red_shoes.jpg",
+    "ProductTypeId": 3,
+    "ProductBrandId": 6,
+    "IsActive": true
+  },
+  {
+    "Name": "Bata Red Boots",
+    "Description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.",
+    "Price": 189.99,
+    "PictureUrl": "assets/images/products/red_shoes.jpg",
+    "ProductTypeId": 3,
+    "ProductBrandId": 2,
+    "IsActive": true
+  },
+  {
+    "Name": "Bata Purple Boots",
+    "Description": "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.",
+    "Price": 199.99,
+    "PictureUrl": "assets/images/products/purple_shoes.jpg",
+    "ProductTypeId": 3,
+    "ProductBrandId": 2,
+    "IsActive": true
+  },
+  {
+    "Name": "Addidas Purple Boots",
+    "Description": "Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.",
+    "Price": 150,
+    "PictureUrl": "assets/images/products/purple_shoes.jpg",
+    "ProductTypeId": 3,
+    "ProductBrandId": 1,
+    "IsActive": true
+  },
+  {
+    "Name": "Addidas Blue Boots",
+    "Description": "Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.",
+    "Price": 180,
+    "PictureUrl": "assets/images/products/blue_shoes.jpg",
+    "ProductTypeId": 3,
+    "ProductBrandId": 1,
+    "IsActive": true
+  }
+]
